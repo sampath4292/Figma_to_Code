@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <ul class="nav">
+        <li class="nav_btn">
+          <button>
+            <img src="./img/Menu Button.png" alt="Benchmark Universe Logo" />
+          </button>
+        </li>
+        <li>Earth’s Changes Over Time</li>
+        <li>|</li>
+        <li>Cover</li>
+      </ul>
+    </nav>
+    <div class="bg">
+      <a
+        href="page3.html"
+        class="nav-arrow nav-arrow-left"
+        aria-label="Previous page"
+      >
+        <img src="For.png" alt="Left Arrow" />
+      </a>
+
+      <!-- Right Arrow -->
+      <a
+        href="page5.html"
+        class="nav-arrow nav-arrow-right"
+        aria-label="Next page"
+      >
+        <img src="./img/Next Page.png" alt="Right Arrow" />
+      </a>
+
+      <div class="box_topic">
+        <div class="box_topic_1">
+          <div class="box_topic_1_head">
+            <img
+              src="./img/Grade Color.png"
+              style="width: 30px; height: 15px"
+              alt="Grade Color"
+            />
+            <p>Independent Reading</p>
+          </div>
+        </div>
+        <h2 class="box_topic_1_next">
+          Record what you have learned from others.
+        </h2>
+      </div>
+      <div class="reading-table-container">
+        <table class="reading-table">
+          <thead>
+            <tr>
+              <th>Natural Wonders</th>
+              <th>Natural Mysteries</th>
+              <th>Natural Hazards</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+            <tr>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+            </tr>
+            <tr>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+            </tr>
+            <tr>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+              <td contenteditable="true"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="table-actions">
+          <button id="addRow">＋ Add</button>
+          <button id="removeRow">− Remove</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const tbody = document.getElementById("tableBody");
+        const addBtn = document.getElementById("addRow");
+        const removeBtn = document.getElementById("removeRow");
+
+        const MIN = 2;
+        const MAX = 5;
+
+        const createRow = () => {
+          const row = tbody.insertRow();
+          for (let i = 0; i < 3; i += 1) {
+            const cell = row.insertCell();
+            cell.setAttribute("contenteditable", "true");
+          }
+        };
+
+        const updateButtons = () => {
+          addBtn.disabled = tbody.rows.length >= MAX;
+          removeBtn.disabled = tbody.rows.length <= MIN;
+        };
+
+        addBtn.addEventListener("click", () => {
+          if (tbody.rows.length < MAX) {
+            createRow();
+          }
+          updateButtons();
+        });
+
+        removeBtn.addEventListener("click", () => {
+          if (tbody.rows.length > MIN) {
+            tbody.deleteRow(tbody.rows.length - 1);
+          }
+          updateButtons();
+        });
+
+        updateButtons();
+      });
+    </script>
+  </body>
+</html>
